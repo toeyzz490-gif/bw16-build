@@ -13,10 +13,10 @@ jobs:
 
           arduino-cli core update-index
           arduino-cli core install realtek:AmebaD
+          sed -i 's/#define max(/\/\/#define max(/g' ~/.arduino15/packages/realtek/hardware/AmebaD/*/cores/ambd/wiring_constants.h
           mkdir -p SpectraReaper output
           cp SpectraReaper.ino SpectraReaper/
           arduino-cli compile --fqbn realtek:AmebaD:Ai-Thinker_BW16 --output-dir output SpectraReaper
-
       - uses: actions/upload-artifact@v4
         with:
           name: bw16-firmware
