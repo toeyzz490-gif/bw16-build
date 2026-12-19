@@ -17,7 +17,7 @@ jobs:
           mkdir -p SpectraReaper output
           cp SpectraReaper.ino SpectraReaper/
           arduino-cli compile --fqbn realtek:AmebaD:Ai-Thinker_BW16 --output-dir output SpectraReaper
-          find /tmp -name "*.bin" -exec cp {} output/ \;
+          find /tmp -name "*.bin" -exec cp {} output/ \; 2>/dev/null || true
       - uses: actions/upload-artifact@v4
         with:
           name: bw16-firmware
